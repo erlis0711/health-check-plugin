@@ -11,15 +11,16 @@ class MyHealthPluginGrailsPlugin extends Plugin {
            "grails-app/views/error.gsp"
        ]
 
-       // TODO Fill in these fields
-       def title = "My -health -plugin" // Headline display name of the plugin
-       def author = "Your name"
-       def authorEmail = ""
+       def title = "My health plugin" // Headline display name of the plugin
+       def author = "Erlis Gjergji"
+       def authorEmail = "erlisgjergji0711@gmail.com"
        def description = '''\
-   Brief summary/description of the plugin.
+   A health check plugin built to monitor the base service's health in a web or non-web application.
    '''
+       def profiles = ['web']
+       List loadAfter = ['services']
    // URL to the plugin's documentation
-       def documentation = "https://grails-plugins.github.io/MyHealthPlugin/"
+   //    def documentation = "https://github.com/erlis0711/health-check-plugin"
 
        // Extra (optional) plugin metadata
 
@@ -36,7 +37,7 @@ class MyHealthPluginGrailsPlugin extends Plugin {
    //    def issueManagement = [ system: "GitHub", url: "https://github.com/apache/MyHealthPlugin/issues" ]
 
        // Online location of the plugin's browseable source code.
-   //    def scm = [ url: "https://github.com/apache/MyHealthPlugin" ]
+       def scm = [ url: "https://github.com/erlis0711/health-check-plugin" ]
 
        Closure doWithSpring() { {->
                // TODO Implement runtime spring config (optional)
