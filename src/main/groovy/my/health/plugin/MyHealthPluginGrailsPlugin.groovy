@@ -38,7 +38,7 @@ class MyHealthPluginGrailsPlugin extends Plugin {
 
        // Online location of the plugin's browseable source code.
        def scm = [ url: "https://github.com/erlis0711/health-check-plugin" ]
-
+    
        Closure doWithSpring() { {->
                // TODO Implement runtime spring config (optional)
            }

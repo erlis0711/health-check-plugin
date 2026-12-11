@@ -16,12 +16,30 @@ plugins {
     id "war"
     id "idea"
     id "eclipse"
+    id "maven-publish"
 }
 
 // Not Published to Gradle Plugin Portal
 apply plugin: "org.apache.grails.gradle.grails-plugin"
 
 group = "my.health.plugin"
+version = "0.1.0"
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            versionMapping {
+                usage('java-api') {
+                    fromResolutionOf('runtimeClasspath')
+                }
+                usage('java-runtime') {
+                    fromResolutionResult()
+                }
+            }
+            from components.java
+        }
+    }
+}
 
 repositories {
     mavenCentral()
@@ -53,9 +71,15 @@ dependencies {
     testImplementation "org.spockframework:spock-core"
 }
 
-compileJava.options.release = 21
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(GroovyCompile).configureEach {
+    targetCompatibility = "21"
+}
 
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
 }
-
