@@ -50,6 +50,7 @@ class MyHealthPluginGrailsPlugin extends Plugin {
 
        void doWithApplicationContext() {
            // TODO Implement post initialization spring config (optional)
+           println ">>> my-health-plugin is attached and running! <<<"
        }
 
        void onChange(Map<String, Object> event) {
