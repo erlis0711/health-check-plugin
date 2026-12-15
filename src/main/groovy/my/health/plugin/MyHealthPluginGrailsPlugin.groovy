@@ -1,6 +1,12 @@
 package my.health.plugin
 
 import grails.plugins.*
+import org.slf4j.LoggerFactory
+import org.springframework.beans.factory.BeanRegistrar
+import org.springframework.beans.factory.BeanRegistry
+import org.springframework.core.env.Environment
+
+import java.util.logging.Logger
 
 class MyHealthPluginGrailsPlugin extends Plugin {
 
@@ -18,31 +24,21 @@ class MyHealthPluginGrailsPlugin extends Plugin {
    A health check plugin built to monitor the base service's health in a web or non-web application.
    '''
        def profiles = ['web']
-       List loadAfter = ['services']
+
    // URL to the plugin's documentation
    //    def documentation = "https://github.com/erlis0711/health-check-plugin"
 
-       // Extra (optional) plugin metadata
-
-       // License: one of 'APACHE', 'GPL2', 'GPL3'
-   //    def license = "APACHE"
-
-       // Details of company behind the plugin (if there is one)
-   //    def organization = [ name: "My Company", url: "https://www.my-company.com/" ]
-
-       // Any additional developers beyond the author specified above.
-   //    def developers = [ [ name: "Joe Bloggs", email: "joe@bloggs.net" ]]
-
-       // Location of the plugin's issue tracker.
-   //    def issueManagement = [ system: "GitHub", url: "https://github.com/apache/MyHealthPlugin/issues" ]
-
        // Online location of the plugin's browseable source code.
        def scm = [ url: "https://github.com/erlis0711/health-check-plugin" ]
-    
-       Closure doWithSpring() { {->
-               // TODO Implement runtime spring config (optional)
-           }
-       }
+
+    @Override
+    BeanRegistrar beanRegistrar() {
+        { BeanRegistry registry, Environment env ->
+            LoggerFactory.getLogger('my.health.plugin')
+                    .info('my-health-plugin: registrar ran')
+        } as BeanRegistrar
+    }
+
 
        void doWithDynamicMethods() {
            // TODO Implement registering dynamic methods to classes (optional)
@@ -50,7 +46,6 @@ class MyHealthPluginGrailsPlugin extends Plugin {
 
        void doWithApplicationContext() {
            // TODO Implement post initialization spring config (optional)
-           println ">>> my-health-plugin is attached and running! <<<"
        }
 
        void onChange(Map<String, Object> event) {
