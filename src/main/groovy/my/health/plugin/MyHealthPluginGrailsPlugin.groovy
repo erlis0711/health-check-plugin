@@ -34,8 +34,15 @@ class MyHealthPluginGrailsPlugin extends Plugin {
     @Override
     BeanRegistrar beanRegistrar() {
         { BeanRegistry registry, Environment env ->
+            /* Log to see if plugin is running
             LoggerFactory.getLogger('my.health.plugin')
                     .info('my-health-plugin: registrar ran')
+             */
+
+            if (!env.getProperty('health-check.enabled', Boolean, true) ) {
+                return
+            }
+            registry.registerBean('myHealthPluginProperties', MyHealthPluginProperties)
         } as BeanRegistrar
     }
 
