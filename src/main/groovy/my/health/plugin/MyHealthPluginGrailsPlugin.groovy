@@ -43,6 +43,7 @@ class MyHealthPluginGrailsPlugin extends Plugin {
                 return
             }
             registry.registerBean('myHealthPluginProperties', MyHealthPluginProperties)
+            registry.registerBean('myHealthPluginServiceRegistrar', ServiceHealthRegistrar)
         } as BeanRegistrar
     }
 
