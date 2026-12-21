@@ -1,0 +1,5 @@
+management:
+  endpoint:
+    health:
+      cache:
+        time-to-live: 10s
