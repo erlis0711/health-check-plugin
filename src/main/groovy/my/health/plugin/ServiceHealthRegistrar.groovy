@@ -4,6 +4,9 @@ import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.InitializingBean
 import org.springframework.boot.health.registry.HealthContributorRegistry
 
+import java.net.http.HttpClient
+import java.time.Duration
+
 class ServiceHealthRegistrar implements InitializingBean {
     private final MyHealthPluginProperties props
     private final HealthContributorRegistry registry
@@ -21,7 +24,8 @@ class ServiceHealthRegistrar implements InitializingBean {
                 log.warn('my-health-plugin: skipping a service entry with a blank name or url')
                 return
             }
-            registry.registerContributor(s.name, new ServiceHealthIndicator(s.name, s.url))
+            registry.registerContributor(s.name, new ServiceHealthIndicator(s.name, s.url, HttpClient.newBuilder()
+                    .connectTimeout(Duration.ofMillis(props.timeoutMs)).build(), Duration.ofMillis(props.timeoutMs)))
             log.info('my-health-plugin: registered health component {}', s.name)
         }
     }
