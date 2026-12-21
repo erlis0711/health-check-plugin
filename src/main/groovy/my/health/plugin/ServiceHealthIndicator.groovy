@@ -26,19 +26,25 @@ class ServiceHealthIndicator implements HealthIndicator {
 
     @Override
     Health health() {
+        long started = System.nanoTime()
         try {
             int status = client.send(req, HttpResponse.BodyHandlers.discarding()).statusCode()
             Health.Builder builder = (status >= 200 && status < 300) ? Health.up() : Health.down()
 
+            long durationMs = Math.round((System.nanoTime() - started) / 1_000_000.0)
             return builder
                     .withDetail('service', name)
                     .withDetail('url', url)
                     .withDetail('statusCode', status)
+                    .withDetail('responseTimeMs', durationMs)
                     .build()
         } catch (Exception ex) {
-            return Health.down(ex)
+            long durationMs = Math.round((System.nanoTime() - started) / 1_000_000.0)
+            return Health.down()
                     .withDetail('service', name)
                     .withDetail('url', url)
+                    .withDetail('error', ex.getClass().getSimpleName())
+                    .withDetail('responseTimeMs', durationMs)
                     .build()
         }
     }
