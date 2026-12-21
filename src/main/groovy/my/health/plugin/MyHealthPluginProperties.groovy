@@ -8,8 +8,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties
 class MyHealthPluginProperties implements InitializingBean {
     boolean enabled = true
     int timeoutMs = 2000
-    int cacheTtlMs = 10000
-    boolean acceptAny2xx = false
     List<ServiceEntry> services = []
 
     static class ServiceEntry {
