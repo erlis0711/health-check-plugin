@@ -1,5 +1,6 @@
 package my.health.plugin
 
+import org.slf4j.LoggerFactory
 import org.springframework.boot.health.contributor.Health
 import org.springframework.boot.health.contributor.HealthIndicator
 
@@ -28,6 +29,7 @@ class ServiceHealthIndicator implements HealthIndicator {
     Health health() {
         long started = System.nanoTime()
         try {
+            //LoggerFactory.getLogger('LOGGER.TEST.ERLIS').warn('SENT REQUEST FROM HOST TO TASKTRACKER')
             int status = client.send(req, HttpResponse.BodyHandlers.discarding()).statusCode()
             Health.Builder builder = (status >= 200 && status < 300) ? Health.up() : Health.down()
 
