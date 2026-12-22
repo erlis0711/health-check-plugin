@@ -18,8 +18,8 @@ class MyHealthPluginProperties implements InitializingBean {
     @Override
     void afterPropertiesSet() {
         def log = LoggerFactory.getLogger('my.health.plugin')
-        log.info('my-health-plugin: timeout={} ms, cache ttl={} ms, {} service(s)',
-                timeoutMs, cacheTtlMs, services.size())
+        log.info('my-health-plugin: timeout={} ms, {} service(s)',
+                timeoutMs, services.size())
         services.each { log.info('my-health-plugin:   {} -> {}', it.name, it.url) }
     }
 
