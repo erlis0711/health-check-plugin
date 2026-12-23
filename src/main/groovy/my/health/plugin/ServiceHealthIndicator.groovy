@@ -37,7 +37,7 @@ class ServiceHealthIndicator implements HealthIndicator {
             long durationMs = Math.round((System.nanoTime() - started) / 1_000_000.0)
             return builder
                     .withDetail('service', name)
-                    .withDetail('url', url)
+                    // .withDetail('url', url)
                     .withDetail('statusCode', status)
                     .withDetail('responseTimeMs', durationMs)
                     .build()
@@ -45,7 +45,7 @@ class ServiceHealthIndicator implements HealthIndicator {
             long durationMs = Math.round((System.nanoTime() - started) / 1_000_000.0)
             return Health.down()
                     .withDetail('service', name)
-                    .withDetail('url', url)
+                    // .withDetail('url', url)
                     .withDetail('error', ex.getClass().getSimpleName())
                     .withDetail('responseTimeMs', durationMs)
                     .build()
