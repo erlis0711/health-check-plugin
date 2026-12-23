@@ -29,6 +29,7 @@ class ServiceHealthIndicator implements HealthIndicator {
     Health health() {
         long started = System.nanoTime()
         try {
+            //Log to check if the endpoint was getting called
             //LoggerFactory.getLogger('LOGGER.TEST.ERLIS').warn('SENT REQUEST FROM HOST TO TASKTRACKER')
             int status = client.send(req, HttpResponse.BodyHandlers.discarding()).statusCode()
             Health.Builder builder = (status >= 200 && status < 300) ? Health.up() : Health.down()
